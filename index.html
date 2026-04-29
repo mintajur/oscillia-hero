@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Oscillia Consulting</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:         #000000;
+    --surface:    rgba(13,13,13,0.85);
+    --border:     rgb(34,34,34);
+    --purple:     #814ac8;
+    --white:      #ffffff;
+    --white-dim:  rgba(255,255,255,0.60);
+  }
+
+  html, body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .hero {
+    position: relative;
+    width: 100%;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  #bgCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* ── CONTENT ─────────────────────────────────────── */
+  .content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: clamp(20px, 3.5vw, 32px);
+    padding: clamp(80px, 12vh, 120px) clamp(20px, 5vw, 48px);
+    max-width: 860px;
+    width: 100%;
+    animation: fadeUp 0.9s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(28px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 6px 14px;
+    animation: fadeUp 0.7s 0.1s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  .badge-dot {
+    background: var(--purple);
+    border-radius: 12px;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #fff;
+  }
+  .badge-text {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--white-dim);
+    letter-spacing: 0.02em;
+  }
+
+  h1 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: clamp(44px, 8.5vw, 96px);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    color: var(--white);
+    animation: fadeUp 0.8s 0.18s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  .sub {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: clamp(18px, 3.2vw, 32px);
+    font-weight: 300;
+    color: var(--white-dim);
+    letter-spacing: 0.01em;
+    animation: fadeUp 0.8s 0.26s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    animation: fadeUp 0.8s 0.34s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 24px;
+    border-radius: 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    border: 1px solid transparent;
+  }
+  .btn svg { flex-shrink:0; transition: transform 0.2s ease; }
+  .btn:hover svg { transform: translate(2px,-2px); }
+  .btn:hover { transform: translateY(-2px); }
+
+  .btn-dark {
+    background: var(--surface);
+    color: var(--white);
+    border-color: var(--border);
+  }
+  .btn-dark:hover {
+    background: rgba(129,74,200,0.15);
+    border-color: rgba(129,74,200,0.5);
+    box-shadow: 0 0 20px rgba(129,74,200,0.2);
+  }
+
+  .btn-white {
+    background: #fff;
+    color: #000;
+    border-color: #fff;
+  }
+  .btn-white:hover {
+    background: rgba(255,255,255,0.88);
+    box-shadow: 0 4px 24px rgba(255,255,255,0.14);
+  }
+  .btn-white svg { stroke:#000; }
+
+  @media (max-width: 640px) {
+    .ctas { flex-direction:column; align-items:center; width:100%; }
+    .btn  { width:100%; justify-content:center; max-width:320px; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <canvas id="bgCanvas"></canvas>
+
+  <div class="content">
+    <div class="badge">
+      <span class="badge-dot">New</span>
+      <span class="badge-text">Venture-Grade Strategy</span>
+    </div>
+    <h1>Oscillia Consulting</h1>
+    <p class="sub">Where Visions Become Ventures</p>
+    <div class="ctas">
+      <a href="#" class="btn btn-dark">
+        Request Audit
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+      </a>
+      <a href="#" class="btn btn-white">
+        Master Class
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  const canvas = document.getElementById('bgCanvas');
+  const ctx    = canvas.getContext('2d');
+
+  let W, H, CX, CY, animId;
+
+  /*
+   * Two invisible elliptical orbits centred on screen.
+   * Outer orbit  ≈ 42% of min(W,H)  — controls particle fade boundary
+   * Inner orbit  ≈ 22% of min(W,H)
+   *
+   * LIGHTS: each orbit has a LEAD glow + its exact MIRROR 180° away.
+   * They rotate continuously — outer CW, inner CCW.
+   *
+   * PARTICLES: spawn from left or right screen edge only,
+   * drift inward, fade to 0 alpha as they cross the outer orbit radius,
+   * then respawn from the edges. Endless loop.
+   */
+
+  const OUTER_R_RATIO  = 0.42;
+  const INNER_R_RATIO  = 0.22;
+
+  /* glow spread as fraction of their orbit radius */
+  const OUTER_SPREAD   = 0.85;
+  const INNER_SPREAD   = 0.70;
+
+  let outerAngle = -2.25;
+  let innerAngle =  0.92;
+
+  const OUTER_SPEED =  0.0038;
+  const INNER_SPEED = -0.0062;  /* negative = CCW */
+
+  /* ── particles ─────────────────────────────────────────────── */
+  const COUNT = 180;
+  let   particles = [];
+
+  function resetParticle (p, scatter) {
+    const fromLeft = Math.random() < 0.5;
+    if (scatter) {
+      /* on first init scatter across canvas so it's not empty */
+      p.x = Math.random() * W;
+      p.y = Math.random() * H;
+    } else {
+      /* spawn just off left or right edge */
+      p.x = fromLeft ? -4 : W + 4;
+      p.y = Math.random() * H;
+    }
+    /* horizontal velocity always toward center, slight vertical drift */
+    const speed = Math.random() * 0.35 + 0.12;
+    p.vx = fromLeft ? speed : -speed;
+    p.vy = (Math.random() - 0.5) * 0.14;
+    p.r  = Math.random() * 1.4 + 0.3;
+    p.baseAlpha = Math.random() * 0.6 + 0.2;
+    p.isWhite   = Math.random() < 0.62;
+  }
+
+  function initParticles () {
+    particles = [];
+    for (let i = 0; i < COUNT; i++) {
+      const p = {};
+      resetParticle(p, true);
+      particles.push(p);
+    }
+  }
+
+  /* alpha fades from baseAlpha (outside orbits) → 0 at outer orbit edge */
+  function particleAlpha (p) {
+    const outerR = Math.min(W, H) * OUTER_R_RATIO;
+    const dx     = p.x - CX;
+    const dy     = p.y - CY;
+    const dist   = Math.sqrt(dx * dx + dy * dy);
+
+    /* fully vanished once inside the outer orbit */
+    if (dist <= outerR) return 0;
+
+    /* fade in over a band of outerR*0.35 outside the orbit */
+    const band  = outerR * 0.35;
+    const outer = outerR + band;
+    if (dist >= outer) return p.baseAlpha;
+
+    const t = (dist - outerR) / band;           /* 0 at orbit edge, 1 far away */
+    return p.baseAlpha * Math.pow(t, 1.4);
+  }
+
+  /* ── draw a spread glow orb on an orbit ────────────────────── */
+  function drawLight (orbitR, angle, spreadRatio, colorType = 1) {
+  const lx    = CX + Math.cos(angle) * orbitR;
+  const ly    = CY + Math.sin(angle) * orbitR;
+  const glowR = orbitR * spreadRatio;
+
+  const g = ctx.createRadialGradient(lx, ly, 0, lx, ly, glowR);
+
+  if (colorType === 1) {
+    /* Pink Glow — #df7afe */
+    g.addColorStop(0,    'rgba(223,122,254,0.80)');
+    g.addColorStop(0.18, 'rgba(223,122,254,0.50)');
+    g.addColorStop(0.42, 'rgba(223,122,254,0.22)');
+    g.addColorStop(0.70, 'rgba(223,122,254,0.08)');
+    g.addColorStop(1,    'rgba(223,122,254,0.00)');
+  } else {
+    /* Purple Glow — #814ac8 */
+    g.addColorStop(0,    'rgba(129,74,200,0.80)');
+    g.addColorStop(0.18, 'rgba(129,74,200,0.50)');
+    g.addColorStop(0.42, 'rgba(129,74,200,0.22)');
+    g.addColorStop(0.70, 'rgba(129,74,200,0.08)');
+    g.addColorStop(1,    'rgba(129,74,200,0.00)');
+  }
+
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.beginPath();
+  ctx.arc(lx, ly, glowR, 0, Math.PI * 2);
+  ctx.fillStyle = g;
+  ctx.fill();
+  ctx.restore();
+}
+
+  /* ── resize ─────────────────────────────────────────────────── */
+  function resize () {
+    W  = canvas.width  = canvas.offsetWidth;
+    H  = canvas.height = canvas.offsetHeight;
+    CX = W / 2;
+    CY = H / 2;
+    initParticles();
+  }
+
+  /* ── main loop ──────────────────────────────────────────────── */
+  function tick () {
+    ctx.clearRect(0, 0, W, H);
+
+    const outerR = Math.min(W, H) * OUTER_R_RATIO;
+    const innerR = Math.min(W, H) * INNER_R_RATIO;
+
+    /* — 4 glow lights — */
+    /* outer orbit: lead + mirror */
+    drawLight(outerR, outerAngle,              OUTER_SPREAD, 1);
+    drawLight(outerR, outerAngle + Math.PI,    OUTER_SPREAD, 2);
+
+    drawLight(innerR, innerAngle,              INNER_SPREAD, 1);
+    drawLight(innerR, innerAngle + Math.PI,    INNER_SPREAD, 2);
+    /* advance angles */
+    outerAngle += OUTER_SPEED;
+    innerAngle += INNER_SPEED;
+
+    /* — particles — */
+    for (const p of particles) {
+      p.x += p.vx;
+      p.y += p.vy;
+
+      /* if it has crossed the orbit boundary (alpha → 0) or left canvas → respawn */
+      const a = particleAlpha(p);
+      if (a < 0.005 || p.x < -20 || p.x > W + 20 || p.y < -20 || p.y > H + 20) {
+        resetParticle(p, false);
+        continue;
+      }
+
+      ctx.save();
+      ctx.globalAlpha = a;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.isWhite
+        ? '#ffffff'
+        : 'rgb(160, 100, 225)';
+      ctx.fill();
+      ctx.restore();
+    }
+
+    animId = requestAnimationFrame(tick);
+  }
+
+  resize();
+  tick();
+
+  let rTimer;
+  window.addEventListener('resize', () => {
+    cancelAnimationFrame(animId);
+    clearTimeout(rTimer);
+    rTimer = setTimeout(() => { resize(); tick(); }, 80);
+  });
+})();
+</script>
+
+</body>
+</html>
